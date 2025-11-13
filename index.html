@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Analysis Tool (Pink Dark Mode)</title>
+    <title>Text Analysis Tool</title>
     <style>
         * {
             margin: 0;
@@ -13,104 +13,108 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #2d1b2e 0%, #3d2138 100%);
+            background-color: #f5f7fa;
             min-height: 100vh;
             padding: 20px;
             line-height: 1.6;
-            color: #f0e6f0;
+            color: #333;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            background: #3a283a;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             overflow: hidden;
         }
 
         .content {
-            padding: 40px;
+            padding: 30px;
         }
 
         .text-input-section {
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         textarea {
             width: 100%;
             min-height: 200px;
             padding: 20px;
-            border: 2px solid #5a4a5a;
-            border-radius: 12px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
             font-size: 16px;
             font-family: inherit;
             resize: vertical;
             transition: all 0.3s;
             line-height: 1.6;
-            background: #2d1b2e;
-            color: #f0e6f0;
+            background: white;
+            color: #333;
         }
 
         textarea:focus {
             outline: none;
-            border-color: #e891b8;
-            box-shadow: 0 0 0 3px rgba(232, 145, 184, 0.2);
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #4a2c4a 0%, #6a3d6a 100%);
-            color: #f0e6f0;
-            padding: 25px 20px;
-            border-radius: 12px;
+            background: white;
+            color: #333;
+            padding: 20px 15px;
+            border-radius: 8px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
             transition: transform 0.3s;
+            border: 1px solid #e1e5eb;
         }
 
         .stat-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         .stat-card h3 {
             font-size: 0.85em;
-            opacity: 0.9;
-            margin-bottom: 12px;
+            opacity: 0.8;
+            margin-bottom: 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: 500;
         }
 
         .stat-card .number {
-            font-size: 2.2em;
+            font-size: 2em;
             font-weight: 700;
+            color: #2980b9;
         }
 
         .analysis-section {
-            background: #2d1b2e;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 30px;
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e1e5eb;
         }
 
         .analysis-section h2 {
-            color: #f0e6f0;
-            margin-bottom: 25px;
-            font-size: 1.5em;
-            border-bottom: 3px solid #e891b8;
-            padding-bottom: 12px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
             font-weight: 600;
         }
 
         .word-list {
-            max-height: 400px;
+            max-height: 300px;
             overflow-y: auto;
             padding-right: 10px;
         }
@@ -121,92 +125,93 @@
         }
 
         .word-list::-webkit-scrollbar-track {
-            background: #5a4a5a;
+            background: #e1e5eb;
             border-radius: 10px;
         }
 
         .word-list::-webkit-scrollbar-thumb {
-            background: #7a6a7a;
+            background: #a0aec0;
             border-radius: 10px;
         }
 
         .word-list::-webkit-scrollbar-thumb:hover {
-            background: #9a8a9a;
+            background: #718096;
         }
 
         .word-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px;
-            background: #3a283a;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
+            padding: 12px 15px;
+            background: #f8fafc;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
         }
 
         .word-item:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
         }
 
         .word-text {
             font-weight: 600;
-            color: #f0e6f0;
-            font-size: 1.1em;
+            color: #2d3748;
+            font-size: 1em;
             min-width: 120px;
         }
 
         .word-count {
-            background: #e891b8;
+            background: #3498db;
             color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
+            padding: 4px 12px;
+            border-radius: 12px;
             font-weight: 600;
-            min-width: 50px;
+            min-width: 40px;
             text-align: center;
         }
 
         .word-bar {
             flex-grow: 1;
-            height: 10px;
-            background: #5a4a5a;
-            border-radius: 5px;
-            margin: 0 20px;
+            height: 8px;
+            background: #e1e5eb;
+            border-radius: 4px;
+            margin: 0 15px;
             overflow: hidden;
         }
 
         .word-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #e891b8 0%, #c871a8 100%);
-            border-radius: 5px;
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+            border-radius: 4px;
             transition: width 0.5s ease-out;
         }
 
         .buttons {
             display: flex;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 12px;
+            margin-top: 15px;
         }
 
         button {
             flex: 1;
-            padding: 14px 24px;
-            background: linear-gradient(135deg, #e891b8 0%, #c871a8 100%);
+            padding: 12px 20px;
+            background: #3498db;
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 6px;
             font-size: 1em;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(232, 145, 184, 0.3);
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
         }
 
         button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(232, 145, 184, 0.4);
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
         }
 
         button:active {
@@ -215,29 +220,37 @@
 
         .empty-state {
             text-align: center;
-            color: #aaa;
-            padding: 50px 20px;
+            color: #718096;
+            padding: 40px 20px;
             font-style: italic;
-            font-size: 1.1em;
+            font-size: 1em;
         }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .section-title {
-            font-size: 1.8em;
-            color: #f0e6f0;
+            font-size: 1.6em;
+            color: #2c3e50;
             font-weight: 700;
         }
 
         .section-subtitle {
-            color: #ccc;
-            font-size: 1.1em;
+            color: #718096;
+            font-size: 1em;
             margin-top: 5px;
+        }
+
+        /* Filler words highlighting */
+        .highlighted-text {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            border: 1px solid #ffeaa7;
         }
 
         /* Responsive design */
@@ -248,7 +261,7 @@
 
             .stats-grid {
                 grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-                gap: 15px;
+                gap: 12px;
             }
 
             .analysis-section {
@@ -258,7 +271,7 @@
             .word-item {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 8px;
             }
 
             .word-bar {
@@ -277,11 +290,11 @@
             }
 
             .stat-card {
-                padding: 20px 15px;
+                padding: 15px 10px;
             }
 
             .stat-card .number {
-                font-size: 1.8em;
+                font-size: 1.6em;
             }
         }
     </style>
@@ -292,8 +305,8 @@
             <div class="text-input-section">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">Text Input</div>
-                        <div class="section-subtitle">Enter or paste your text to analyze: Word count, frequency, uniquness, reading time, etc.</div>
+                        <div class="section-title">Text Analysis Tool</div>
+                        <div class="section-subtitle">Enter or paste your text to analyze: Word count, frequency, uniqueness, reading time, and filler words.</div>
                     </div>
                 </div>
                 <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
@@ -337,6 +350,12 @@
                 </div>
             </div>
             <div class="analysis-section">
+                <h2>Filler Words/Phrases</h2>
+                <div id="fillerWords" class="word-list">
+                    <div class="empty-state">Enter text above to see filler words analysis</div>
+                </div>
+            </div>
+            <div class="analysis-section">
                 <h2>Most Common Words</h2>
                 <div id="wordFrequency" class="word-list">
                     <div class="empty-state">Enter text above to see word frequency analysis</div>
@@ -353,6 +372,42 @@
     <script>
         const textInput = document.getElementById('textInput');
         textInput.addEventListener('input', analyzeText);
+        
+        // Common filler words and phrases
+       const fillerWords = [
+    // Dialogue tags
+    'he said', 'she said', 'they said', 'he asked', 'she asked', 'they asked',
+    'he replied', 'she replied', 'they replied', 'he answered', 'she answered', 'they answered',
+    'he whispered', 'she whispered', 'they whispered', 'he shouted', 'she shouted', 'they shouted',
+    'he muttered', 'she muttered', 'they muttered', 'he exclaimed', 'she exclaimed', 'they exclaimed',
+    'he thought', 'she thought', 'they thought', 'he felt', 'she felt', 'they felt',
+    'he saw', 'she saw', 'they saw', 'he looked', 'she looked', 'they looked',
+    'he heard', 'she heard', 'they heard', 'he knew', 'she knew', 'they knew',
+    'he went', 'she went', 'they went', 'he came', 'she came', 'they came',
+    'he sat', 'she sat', 'they sat', 'he stood', 'she stood', 'they stood',
+    'he walked', 'she walked', 'they walked', 'he ran', 'she ran', 'they ran',
+    'he smiled', 'she smiled', 'they smiled', 'he laughed', 'she laughed', 'they laughed',
+    'he nodded', 'she nodded', 'they nodded', 'he shrugged', 'she shrugged', 'they shrugged',
+    'he sighed', 'she sighed', 'they sighed', 'he paused', 'she paused', 'they paused',
+    'he blinked', 'she blinked', 'they blinked', 'he frowned', 'she frowned', 'they frowned',
+    'he grinned', 'she grinned', 'they grinned', 'he gasped', 'she gasped', 'they gasped',
+
+    // Hesitations and pauses
+    'really', 'very', 'just', 'actually', 'basically', 'literally', 'honestly',
+    'like', 'sort of', 'kind of', 'you know', 'I mean', 'well', 'so', 'um', 'uh',
+    'ah', 'er', 'okay', 'right', 'yeah', 'anyway', 'anyhow', 'anyways', 'I guess',
+    'I suppose', 'I think', 'I believe', 'I feel', 'I wonder', 'I hope', 'I doubt',
+    'you see', 'you understand', 'you get it', 'you got it', 'you follow', 'you know what I mean',
+    'at least', 'in fact', 'as a matter of fact', 'to be honest', 'to tell the truth',
+    'in other words', 'after all', 'by the way', 'on the other hand', 'as I was saying',
+    'let me see', 'let me think', 'hold on', 'wait a minute', 'hang on', 'give me a second',
+    'I’m telling you', 'believe me', 'trust me', 'seriously', 'absolutely', 'definitely',
+    'probably', 'maybe', 'perhaps', 'somehow', 'somewhat', 'somewhere', 'sometime',
+    'eventually', 'suddenly', 'meanwhile', 'nevertheless', 'however', 'although',
+    'even though', 'despite', 'regardless', 'in spite of', 'because', 'since', 'as',
+    'while', 'whereas', 'unless', 'until', 'before', 'after', 'during', 'throughout',
+];
+
 
         function analyzeText() {
             const text = textInput.value;
@@ -408,11 +463,51 @@
             document.getElementById('avgWordLength').textContent = avgWordLength;
             document.getElementById('readingTime').textContent = readingTimeMinutes + 'm';
 
+            // Display filler words
+            displayFillerWords(text);
+
             // Display word frequency (top 50)
             displayWordFrequency(wordFreq);
 
             // Display all words alphabetically
             displayAllWords(wordFreq);
+        }
+
+        function displayFillerWords(text) {
+            const container = document.getElementById('fillerWords');
+            const fillerCounts = {};
+            
+            // Count filler words and phrases
+            fillerWords.forEach(filler => {
+                const regex = new RegExp(`\\b${filler}\\b`, 'gi');
+                const matches = text.match(regex);
+                if (matches) {
+                    fillerCounts[filler] = matches.length;
+                }
+            });
+            
+            const sorted = Object.entries(fillerCounts)
+                .sort((a, b) => b[1] - a[1]);
+
+            if (sorted.length === 0) {
+                container.innerHTML = '<div class="empty-state">No filler words found</div>';
+                return;
+            }
+
+            const maxCount = sorted[0][1];
+
+            container.innerHTML = sorted.map(([word, count]) => {
+                const percentage = (count / maxCount) * 100;
+                return `
+                    <div class="word-item">
+                        <span class="word-text">${word}</span>
+                        <div class="word-bar">
+                            <div class="word-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <span class="word-count">${count}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function displayWordFrequency(wordFreq) {
@@ -478,6 +573,7 @@
             document.getElementById('avgWordLength').textContent = '0';
             document.getElementById('readingTime').textContent = '0m';
 
+            document.getElementById('fillerWords').innerHTML = '<div class="empty-state">Enter text above to see filler words analysis</div>';
             document.getElementById('wordFrequency').innerHTML = '<div class="empty-state">Enter text above to see word frequency analysis</div>';
             document.getElementById('allWords').innerHTML = '<div class="empty-state">Enter text above to see all words</div>';
         }
